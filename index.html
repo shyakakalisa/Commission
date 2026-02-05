@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Commission Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f7;
+            color: #333;
+            padding: 30px;
+        }
+        .report {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Prompt for salesperson name
+        let username = prompt("Enter your name:");
+        if (!username) {
+            username = "Salesperson";
+        }
+
+        let subtotal = 0;
+        let input;
+
+        // Post-test loop for sales entries (sentinel = "Done")
+        do {
+            input = prompt("Enter sale amount in dollars and cents, or type 'Done' to finish:");
+
+            if (input !== null && input.toLowerCase() !== "done") {
+                let saleAmount = parseFloat(input);
+                if (!isNaN(saleAmount) && saleAmount >= 0) {
+                    subtotal += saleAmount;
+                } else {
+                    alert("Please enter a valid positive number or 'Done' to finish.");
+                }
+            }
+        } while (input !== null && input.toLowerCase() !== "done");
+
+        // Determine commission rate
+        let commissionRate;
+        if (subtotal <= 0) {
+            commissionRate = 0;
+        } else if (subtotal <= 499.99) {
+            commissionRate = 0.05;
+        } else if (subtotal <= 999.99) {
+            commissionRate = 0.10;
+        } else {
+            commissionRate = 0.15;
+        }
+
+        // Calculate commission and total earnings
+        let totalCommission = subtotal * commissionRate;
+        let totalEarnings = subtotal + totalCommission;
+
+        // Output report with one document.write
+        document.write(`
+            <div class="report">
+                <h1>Weekly Commission Report</h1>
+                <p>Hello ${username}, Here is your Weekly Commission Report.</p>
+                <p>Your sales total is $${subtotal.toFixed(2)}, so your commission rate is ${(commissionRate*100).toFixed(2)}%</p>
+                <p>Your total commission is $${totalCommission.toFixed(2)}.</p>
+                <p>Your total earnings are $${totalEarnings.toFixed(2)}</p>
+            </div>
+        `);
+    </script>
+</body>
+</html>
